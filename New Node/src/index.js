@@ -1,7 +1,33 @@
 import express from 'express'
+import bodyParser from 'body-parser'
+import {db} from './db/db_con.js'
+import path from 'path'
+
 const app = express()
+
 const port = 2004
+
 const __dirname = import.meta.dirname
+
+app.set('view engine', 'ejs')
+app.set('views', path.join(__dirname,'./veiws'))
+
+app.use(bodyParser.urlencoded({ extended: true}))
+
+// CREATE FORM
+app.get('/add', (req,res) => {
+    res.render('register')
+})
+
+// create insert
+app.post('/add', (req,res) => {
+    const { name, email, password } = req.body
+    db.query(
+        "INSERT INTO users SET ?",
+        { name:name, email:email, password:password},
+        () => res.redirect('/')
+    )
+})
 
 app.use('/main',express.static('/public'))
 app.use('/assets',express.static('./src/assets'))
