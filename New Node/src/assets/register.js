@@ -10,10 +10,20 @@ registerForm.addEventListener("submit", function(event) {
 
     if(name === "" || email === "" || password === "") {
         alert("Please fill all fields")
+        return
     }
-    else {
-        alert("Registration successfull")
+
+    const user = {
+        name: name,
+        email: email,
+        password: password
     }
+
+    localStorage.setItem("registeredUser", JSON.stringify(user))
+
+    alert("Registration Successfull")
+
+    window.location.href = "/login"
 })
 
 const togglePassword = document.getElementById("togglePassword")

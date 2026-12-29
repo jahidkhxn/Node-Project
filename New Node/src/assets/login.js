@@ -7,11 +7,22 @@ loginForm.addEventListener("submit", function(event) {
     const email = document.getElementById("email").value
     const password = document.getElementById("password").value
 
-    if(email === "" || password === "") {
-        alert("Please fill all fields")
+    const savedUser = JSON.parse(
+        localStorage.getItem("registeredUser")
+    )
+
+    if(!savedUser) {
+        alert("Please register first!")
+        return
     }
-    else{
-        alert("Login form submitted successfully!")
+
+    if(
+        email === savedUser.email &&
+        password === savedUser.password
+    ) {
+        alert("Login Successful!")
+    } else {
+        alert("Invalid Email or Password!")
     }
 })
 
