@@ -43,6 +43,7 @@ p {
     font-size: 13px;
     color: #888;
     margin-bottom: 25px;
+    margin-top: 10px;
 }
 
 input {
@@ -134,3 +135,18 @@ a:hover {
 .terms a {
     font-weight: bold;
 }
+
+.fa-facebook, .fa-twitter {
+    margin-right: 10px;
+    font-size: 16px;
+}
+
+.google-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 10px;
+    vertical-align: middle;
+}
+
+.fa-facebook { color: #1877f2;}
+.fa-twitter { color: #1da1f2;}
