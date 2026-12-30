@@ -16,16 +16,16 @@ app.use(bodyParser.urlencoded({ extended: true}))
 
 // CREATE FORM
 app.get('/add', (req,res) => {
-    res.render('register')
+    res.sendFile(path.join(__dirname, 'views', 'register.html'))
 })
 
 // create insert
 app.post('/add', (req,res) => {
     const { name, email, password } = req.body
     db.query(
-        "INSERT INTO users SET ?",
+        "INSERT INTO students SET ?",
         { name:name, email:email, password:password},
-        () => res.redirect('/')
+        () => res.redirect('/login')
     )
 })
 

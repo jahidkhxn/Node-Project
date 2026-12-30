@@ -1,29 +1,15 @@
 const registerForm = document.getElementById("registerForm")
 
 registerForm.addEventListener("submit", function(event) {
-
-    event.preventDefault()
-
-    const name = document.getElementById("name").value
-    const email = document.getElementById("email").value
+    const name = document.getElementById("name").value.trim()
+    const email = document.getElementById("email").value.trim()
     const password = document.getElementById("password").value
 
-    if(name === "" || email === "" || password === "") {
+    if (name === "" || email === "" || password === "") {
+        event.preventDefault()   
         alert("Please fill all fields")
-        return
     }
 
-    const user = {
-        name: name,
-        email: email,
-        password: password
-    }
-
-    localStorage.setItem("registeredUser", JSON.stringify(user))
-
-    alert("Registration Successfull")
-
-    window.location.href = "/login"
 })
 
 const togglePassword = document.getElementById("togglePassword")

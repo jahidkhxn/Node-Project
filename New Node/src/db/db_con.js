@@ -3,7 +3,7 @@ import mysql from 'mysql2'
 const connection = mysql.createConnection({
     host: 'localhost',
     user: 'root',
-    password: 'nipstec',
+    password: '0852',
     database: 'data'
 })
 
