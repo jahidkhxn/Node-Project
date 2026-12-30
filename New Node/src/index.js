@@ -23,7 +23,7 @@ app.get('/add', (req,res) => {
 app.post('/add', (req,res) => {
     const { name, email, password } = req.body
     db.query(
-        "INSERT INTO students SET ?",
+        "INSERT INTO users SET ?",
         { name:name, email:email, password:password},
         () => res.redirect('/login')
     )
