@@ -1,0 +1,24 @@
+<h2>Users Data</h2>
+<a href="/add">Add User</a>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Password</th>
+        <th>Action</th>
+    </tr>
+
+    <% users.forEach(s => { %>
+    <tr>
+        <td>sss002600<%= s.id %></td>
+        <td><%= s.name %></td>
+        <td><%= s.email %></td>
+        <td><%= s.password %></td>
+        <td>
+            <a href="/edit/<%= s.id %>">Edit</a>
+            <a href="/delete/<%= s.id %>">Delete</a>
+        </td>
+    </tr>
+    <% }) %>
+</table>
