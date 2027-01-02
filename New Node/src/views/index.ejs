@@ -1,5 +1,13 @@
+<%- include('theme') %>
+
+<div class="card wide">
 <h2>Users Data</h2>
-<a href="/add">Add User</a>
+<p class="sub">All registered accounts.</p>
+<div style="display: flex; justify-content: flex-end; gap: 10px;">
+<a class="btn" style="margin: 0;" href="/login">Login</a>
+<a class="btn" style="margin: 0;" href="/add">Add User</a>
+</div>
+<div class="table-box">
 <table border="1">
     <tr>
         <th>ID</th>
@@ -11,14 +19,16 @@
 
     <% users.forEach(s => { %>
     <tr>
-        <td>sss002600<%= s.id %></td>
+        <td><%= s.id %></td>
         <td><%= s.name %></td>
         <td><%= s.email %></td>
-        <td><%= s.password %></td>
+        <td>••••••</td>
         <td>
-            <a href="/edit/<%= s.id %>">Edit</a>
-            <a href="/delete/<%= s.id %>">Delete</a>
+            <a class="action" href="/edit/<%= s.id %>">Edit</a>
+            <a class="action delete" href="/delete/<%= s.id %>" onclick="return confirm('Delete this user>')">Delete</a>
         </td>
     </tr>
     <% }) %>
 </table>
+</div>
+</div>

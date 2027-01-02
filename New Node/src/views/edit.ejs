@@ -1,7 +1,14 @@
+<%- include('theme') %>
+
+
+<div class="card">
 <h2>Edit users</h2>
+<p>Change the details and save.</p>
 <form action="/update/<%= users.id %>" method="post">
-    <input type="text" name="name" value="<%= users.name %>"><br>
-    <input type="email" name="email" value="<%= users.email %>"><br>
-    <input type="password" name="password" value="<%= users.password %>"><br>
-    <button type="submit">Update</button>
+    <input type="text" name="name" value="<%= users.name %>" required><br>
+    <input type="email" name="email" value="<%= users.email %>" required><br>
+    <input type="password" name="password" value="<%= users.password %>" required><br>
+    <button class="btn" type="submit">Update</button>
 </form>
+<a class="link" href="/">Back to users</a>
+</div>

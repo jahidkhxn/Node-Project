@@ -50,6 +50,7 @@ app.get('/edit/:id', (req, res) => {
 
 // UPDATE - SAVE
 app.post('/update/:id', (req,res) => {
+    const { name, email, password } = req.body
     db.query(
         "UPDATE users SET name=?, email=?, password=? WHERE id=?",
         [name, email, password, req.params.id],
